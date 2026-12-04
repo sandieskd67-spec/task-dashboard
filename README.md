@@ -71,6 +71,26 @@ The application supports pre-populating the app with sample data through an opti
   - `npm run build:clean` - Production build without sample data
 - GitHub Actions deployment automatically enables hydration for the production build
 
+## Local Market Analysis Bots
+
+The repository also includes standalone Python scripts for informational daily-price analysis of stocks, cryptocurrency, and forex. They print 20/50-day simple moving averages, 14-day RSI, and watch alerts when RSI is at or beyond 30/70. They do not connect to brokerages, place trades, or provide personalized financial advice.
+
+Requires Python 3.10 or later. From the repository root, install the data client and run:
+
+```bash
+python -m pip install -r market_bots/requirements.txt
+python -m market_bots.market_bot
+```
+
+By default, the bot checks sample tickers in all three markets. To select a market or provide Yahoo Finance ticker symbols, run for example:
+
+```bash
+python -m market_bots.market_bot --market crypto
+python -m market_bots.market_bot --market forex --symbols EURUSD=X USDJPY=X
+```
+
+The script fetches adjusted daily history from Yahoo Finance through the third-party `yfinance` library; this is an unofficial source and availability, coverage, delays, and rate limits may vary. Forex tickers use Yahoo Finance's `BASEQUOTE=X` format. A run prints alerts to the terminal only; run it again or schedule it locally to check for updated data. Core indicator tests use Python's standard library and can be run with `python -m unittest market_bots.test_analyzer`.
+
 ## Architecture
 
 ### State Management
