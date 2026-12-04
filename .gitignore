@@ -108,6 +108,8 @@ dist
 /node_modules
 /.pnp
 .pnp.js
+__pycache__/
+*.py[cod]
 
 # testing
 /coverage
